@@ -8,11 +8,11 @@ public class LoginResponse {
     }
     public LoginResponse() {}
 
-    public String getTokern() {
+    public String getToken() {
         return token;
     }
 
-    public void setTokern(String tokern) {
+    public void setToken(String tokern) {
         this.token = tokern;
     }
 }

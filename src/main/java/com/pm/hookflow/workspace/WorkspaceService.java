@@ -22,9 +22,6 @@ public class WorkspaceService {
     }
 
     public WorkspaceResponse createWorkspace(WorkspaceRequest request,Long userId) {
-
-        System.out.println("WORKSPACE CONTROLLER REACHED");
-
         User user = userRepository.findById(userId).orElseThrow(
                 ()-> new ResourceNotFoundException("User not found"));
 

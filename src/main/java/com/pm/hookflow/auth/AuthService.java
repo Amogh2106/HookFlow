@@ -4,6 +4,7 @@ import com.pm.hookflow.user.User;
 import com.pm.hookflow.user.UserRepository;
 import com.pm.hookflow.auth.dto.LoginRequest;
 import com.pm.hookflow.auth.dto.LoginResponse;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -22,13 +23,13 @@ public class AuthService {
 
     public LoginResponse login(LoginRequest request){
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid Credentials"));
+                .orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
 
         if(!passwordEncoder.matches(request.getPassword(),user.getPasswordHash())){
-            System.out.println("Invalid Credentials");
+            throw new BadCredentialsException("Invalid email or password");
         }
 
         String token = jwtService.generateToken(user.getId());
-        return  new LoginResponse(token);
+        return new LoginResponse(token);
     }
 }

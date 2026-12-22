@@ -4,13 +4,10 @@ import com.pm.hookflow.exception.DuplicateResourceException;
 import com.pm.hookflow.user.dto.RegisterRequest;
 import com.pm.hookflow.user.dto.RegisterResponse;
 import com.pm.hookflow.user.dto.UserResponse;
-import com.pm.hookflow.workspace.dto.WorkspaceRequest;
-import com.pm.hookflow.workspace.dto.WorkspaceResponse;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
-import java.util.Optional;
+
 
 @Service
 public class UserService {

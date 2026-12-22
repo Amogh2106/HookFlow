@@ -2,6 +2,7 @@ package com.pm.hookflow.workspace;
 
 import com.pm.hookflow.workspace.dto.WorkspaceRequest;
 import com.pm.hookflow.workspace.dto.WorkspaceResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/workspaces")
+@SecurityRequirement(name = "bearerAuth")
 public class WorkspaceController {
 
     private final WorkspaceService workspaceService;
